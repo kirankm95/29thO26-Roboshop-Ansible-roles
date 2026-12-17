@@ -1,0 +1,23 @@
+- name: Setup the MongoDB repo file
+  ansible.builtin.copy:
+    src: mongodb.repo
+    dest: /etc/yum.repos.d/
+  tags:
+  - Setup the MongoDB repo file
+
+- name: Install MongoDB
+  ansible.builtin.package:
+    name: mongodb-org
+    state: present
+  tags:
+  - Install MongoDB
+
+- name: allow remote connections
+  ansible.builtin.replace:
+    path: /etc/mongod.conf
+    regexp: '127.0.0.1'
+    replace: '0.0.0.0'
+  notify: 
+  - Start & Enable MongoDB Service
+  tags:
+  - allow remote connections
